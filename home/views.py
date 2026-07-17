@@ -38,6 +38,10 @@ def index(request):
 .tip-chart-legend{display:flex;gap:20px;justify-content:center;margin-bottom:16px}
 .tip-chart-legend-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tip-text-secondary,#666)}
 .tip-chart-legend-dot{width:12px;height:12px;border-radius:3px}
+.tip-contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.tip-contact-item{display:flex;flex-direction:column;gap:2px}
+.tip-contact-label{font-size:12px;color:var(--tip-text-secondary,#666);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.tip-contact-value{font-size:14px;color:var(--tip-text,#1a1a2e);font-weight:500}
 </style>
 </head>
 <body>
@@ -139,13 +143,24 @@ function App() {
         outParams.push({
           endpoint: 'overview',
           fields: {
+            'data.ex_rule.profile.name': p.name,
+            'data.ex_rule.profile.experience': p.experience,
+            'data.ex_rule.profile.gau': p.gau,
             'data.ex_rule.profile.total': p.total,
+            'data.ex_rule.profile.granted': p.granted,
+            'data.ex_rule.profile.app_range': p.app_range,
             'data.ex_rule.profile.grant_rate_text': p.grant_rate_text,
             'data.ex_rule.pendency.average': pend.average,
             'data.ex_rule.oa.average_oa': oa.average_oa
           }
         });
         mappings.push(
+          { field: 'data.ex_rule.profile.name', ui: 'Contact Details - Name' },
+          { field: 'data.ex_rule.profile.experience', ui: 'Contact Details - Experience' },
+          { field: 'data.ex_rule.profile.gau', ui: 'Contact Details - Group Art Units' },
+          { field: 'data.ex_rule.profile.total', ui: 'Contact Details - Total Applications' },
+          { field: 'data.ex_rule.profile.granted', ui: 'Contact Details - Granted' },
+          { field: 'data.ex_rule.profile.app_range', ui: 'Contact Details - Application Range' },
           { field: 'data.ex_rule.profile.total', ui: 'Total Applications card' },
           { field: 'data.ex_rule.profile.grant_rate_text', ui: 'Grant Rate % card' },
           { field: 'data.ex_rule.pendency.average', ui: 'Average Pendency card' },
@@ -281,6 +296,38 @@ function App() {
                 <div className="tip-card">
                   <div style=${{ fontSize: '12px', color: 'var(--tip-text-secondary, #666)', marginBottom: '4px' }}>Avg Office Actions</div>
                   <div className="tip-card-value">${overview.oa ? (overview.oa.average_oa || '-') : '-'}</div>
+                </div>
+              </div>
+            </div>
+          `}
+
+          ${overview && overview.profile && html`
+            <div className="tip-card" style=${{ padding: '20px', marginBottom: '24px' }}>
+              <h3 style=${{ fontSize: '15px', fontWeight: 600, marginBottom: '16px' }}>Contact Details</h3>
+              <div className="tip-contact-grid">
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Name</span>
+                  <span className="tip-contact-value">${overview.profile.name || '-'}</span>
+                </div>
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Experience</span>
+                  <span className="tip-contact-value">${overview.profile.experience != null ? overview.profile.experience + ' Years' : '-'}</span>
+                </div>
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Group Art Units</span>
+                  <span className="tip-contact-value">${overview.profile.gau || '-'}</span>
+                </div>
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Total Applications</span>
+                  <span className="tip-contact-value">${overview.profile.total != null ? overview.profile.total : '-'}</span>
+                </div>
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Granted</span>
+                  <span className="tip-contact-value">${overview.profile.granted != null ? overview.profile.granted : '-'}</span>
+                </div>
+                <div className="tip-contact-item">
+                  <span className="tip-contact-label">Application Range</span>
+                  <span className="tip-contact-value">${overview.profile.app_range || '-'}</span>
                 </div>
               </div>
             </div>
